@@ -1,7 +1,7 @@
 import { toast } from 'sonner';
 import { create } from 'zustand';
-import { getReports } from '../admin/admin-actions';
 import { TReport } from '../types/dbTypes';
+import { getReports } from '../(app)/admin/admin-actions';
 
 type AdminReports = {
   fetchReports: () => Promise<void>;

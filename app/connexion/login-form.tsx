@@ -15,7 +15,7 @@ export default function LoginForm() {
         toast.error('Email ou mot de passe incorrect');
       else toast.error(error);
     } else {
-      redirect('/accueil');
+      redirect('/admin');
     }
   };
   return (

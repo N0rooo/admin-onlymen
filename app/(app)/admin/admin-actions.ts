@@ -1,6 +1,6 @@
 'use server';
 
-import { createSupabaseAppServerClient } from "../lib/supabase/server";
+import { createSupabaseAppServerClient } from "@/app/lib/supabase/server";
 
 
 export const getCreatorDemands = async () => {

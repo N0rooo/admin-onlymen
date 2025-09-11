@@ -1,7 +1,7 @@
 import type { TCreatorDemand } from '@/app/types/dbTypes';
 import { toast } from 'sonner';
 import { create } from 'zustand';
-import { getCreatorDemands } from '../admin/admin-actions';
+import { getCreatorDemands } from '../(app)/admin/admin-actions';
 
 type AdminDemands = {
   fetchDemands: () => Promise<void>;

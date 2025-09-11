@@ -15,12 +15,12 @@ export default async function page() {
   } = await supabase.auth.getUser();
 
   if (user) {
-    return redirect('/accueil');
+    return redirect('/admin');
   }
 
   return (
     
-      <section className="flex min-h-screen w-screen flex-col sm:h-screen">
+      <section className="flex min-h-screen w-screen flex-col sm:h-screen bg-white">
         <div className="flex items-center justify-between bg-white px-[20px] py-[30px] shadow-base sm:px-[47px] sm:py-[35px] sm:shadow-none">
         <Image
           src={Logo}

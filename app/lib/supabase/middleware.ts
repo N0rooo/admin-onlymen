@@ -3,6 +3,7 @@ import { createServerClient } from '@supabase/ssr';
 import { type NextRequest, NextResponse } from 'next/server';
 
 export const updateSession = async (request: NextRequest) => {
+  
   try {
     let supabaseResponse = NextResponse.next({
       request: {
@@ -47,14 +48,11 @@ export const updateSession = async (request: NextRequest) => {
 
     if (!user) {
       const url = request.nextUrl.clone();
+      
 
       if (
-        request.nextUrl.pathname != '/' &&
-        request.nextUrl.pathname != '/connexion' &&
-        request.nextUrl.pathname != '/inscription' &&
-        request.nextUrl.pathname != '/mot-de-passe-oublie' &&
-        request.nextUrl.pathname != '/auth/callback' &&
-        request.nextUrl.pathname != '/update-password'
+        
+        request.nextUrl.pathname != '/connexion'
       ) {
         url.pathname = '/connexion';
         return NextResponse.rewrite(url);

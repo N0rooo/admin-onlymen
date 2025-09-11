@@ -1,7 +1,7 @@
 import { TProfile } from '../types/dbTypes';
 import { toast } from 'sonner';
 import { create } from 'zustand';
-import { getUsersBanned } from '../admin/admin-actions';
+import { getUsersBanned } from '../functions/getUserProfileId';
 
 type AdminReports = {
   fetchUsersBanned: () => Promise<void>;

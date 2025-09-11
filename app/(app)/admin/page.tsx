@@ -4,7 +4,7 @@ import Image from 'next/image';
 import CreatorDemands from './_component/CreatorDemands';
 import ReportedContent from './_component/ReportedContent';
 import BannedUsers from './_component/BannedUsers';
-import { getUserIsAdmin } from '../functions/getUserIsAdmin';
+import { getUserIsAdmin } from '@/app/functions/getUserIsAdmin';
 
 export default async function page() {
   const { data, error } = await getUserIsAdmin();
