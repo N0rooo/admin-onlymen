@@ -4,12 +4,14 @@ import React, { useEffect, useState } from "react"
 import Image from "next/image"
 import { defaultProfileImg } from "../constants"
 
-import { Lock } from "lucide-react"
+import { Lock, LogOut } from "lucide-react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useTheme } from "next-themes"
 import { cn } from "../utils/functions/utils"
 import { useUser } from "../hooks/useUser"
+import Button from "./ui/Button"
+import { signOut } from "../functions/signOut"
 
 export default function Sidebar() {
 	const [pageActive, setPageActive] = useState(0)
@@ -53,6 +55,10 @@ export default function Sidebar() {
 		}
 	}, [path])
 
+	const handleSignOut = async () => {
+		await signOut()
+	}
+
 	return (
 		
 			<div className="hidden h-full w-[86px] flex-col items-center gap-y-[10%] rounded-[10px] pb-[39px] pt-[10px] shadow-card lg:flex dark:bg-background">
@@ -60,7 +66,7 @@ export default function Sidebar() {
 					<button
 						type="button"
 						className="relative px-[10]"
-						onClick={() => router.push('/profil')}
+						onClick={() => router.push('/admin')}
 					>
 						<Image
 							src={user?.avatar_url ?? defaultProfileImg}
@@ -83,6 +89,11 @@ export default function Sidebar() {
 							</li>
 						)
 					)}
+					<li className="flex h-[24px] w-full flex-col items-center gap-y-[5%] border-r-primary">
+						<Button variant="link" className="text-dark">
+							<LogOut className="size-[24px]" onClick={handleSignOut} strokeWidth={1} />
+						</Button>
+					</li>
 				</ul>
 			</div>
 			

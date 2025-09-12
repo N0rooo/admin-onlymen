@@ -8,9 +8,7 @@ import { getUserIsAdmin } from '@/app/functions/getUserIsAdmin';
 
 export default async function page() {
   const { data, error } = await getUserIsAdmin();
-  if (error) {
-    redirect('/accueil');
-  }
+  
 
   return (
     <div className="container mx-auto p-4">

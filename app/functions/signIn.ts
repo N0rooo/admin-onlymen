@@ -19,5 +19,5 @@ export const signIn = async (formData: FormData) => {
     return error.message;
   }
 
-  return redirect(`${origin}/accueil`);
+  return redirect(`${origin}/admin`);
 };

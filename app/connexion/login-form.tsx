@@ -11,6 +11,7 @@ export default function LoginForm() {
   const handleSignIn = async (formData: FormData) => {
     const error = await signIn(formData);
     if (error) {
+      
       if (error.includes('Invalid login credentials'))
         toast.error('Email ou mot de passe incorrect');
       else toast.error(error);
